@@ -2,39 +2,52 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#dcebd0">
-  <title>Meadowmere — a cozy valley life</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#73b84b">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Meadowmere</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <main class="game-shell">
-    <header class="topbar">
-      <a class="brand" href="#"><span class="brand-mark">✿</span><span>meadow<span class="brand-light">mere</span><small>WILLOWBROOK VALLEY</small></span></a>
-      <div class="season-chip"><span id="seasonIcon">☀</span><div><strong id="dateLabel">Spring 1</strong><small id="weatherLabel">Soft sunshine</small></div></div>
-      <div class="top-actions"><div class="wallet"><span>✦</span><strong id="coinCount">120</strong><small>petals</small></div><button class="hud-button" id="journalButton" title="Quest journal">📜 <span>Journal</span></button><button class="hud-button customize" id="customizeButton" title="Customize your farmer">🧑🏻‍🌾 <span>Look</span></button></div>
-    </header>
-    <section class="game-wrap" aria-label="Meadowmere farm game">
-      <canvas id="gameCanvas" width="960" height="540" aria-label="Walk around your farm using WASD or arrow keys"></canvas>
-      <div class="scene-tag"><span class="live-dot"></span> FERN'S FARM <span class="tag-divider">·</span><span id="timeLabel">8:00 AM</span></div>
-      <div class="event-chip"><span id="eventIcon">✿</span><span><b id="eventTitle">Spring Bloom</b><small id="eventText">Spring crops grow a little faster</small></span></div>
-      <div class="quest-peek" id="questPeek"><span class="quest-pin">✉</span><div><small>JUNIPER'S LITTLE WISH</small><strong id="questTitle">Plant a little hope</strong><span id="questProgress">0 / 4 seeds tucked in</span></div><button id="questPeekButton" aria-label="Open journal">↗</button></div>
-      <div class="toast" id="toast" role="status"></div>
-      <div class="touch-controls" aria-label="Touch controls">
-        <div class="dpad"><button data-dir="up" aria-label="Walk up">▲</button><button data-dir="left" aria-label="Walk left">◀</button><button data-dir="down" aria-label="Walk down">▼</button><button data-dir="right" aria-label="Walk right">▶</button></div>
-        <button class="touch-use" id="touchUse">E<br><small>USE</small></button>
+    <canvas id="gameCanvas" width="960" height="540" aria-label="Meadowmere farm game"></canvas>
+
+    <header class="hud-top">
+      <div class="brand"><span class="brand-flower">✿</span><b>MEADOWMERE</b></div>
+      <div class="season-card"><span id="seasonIcon">☀</span><div><strong id="dateLabel">SPRING 1</strong><small id="weatherLabel">Bright sunshine</small></div></div>
+      <div class="top-actions">
+        <div class="wallet"><span>●</span><strong id="coinCount">120</strong></div>
+        <button id="journalButton" class="round-hud" aria-label="Journal">📖</button>
+        <button id="customizeButton" class="round-hud" aria-label="Customize">👤</button>
       </div>
-    </section>
-    <section class="bottom-bar">
-      <div class="controls-hint"><span class="keycap">WASD</span><span>walk</span><span class="keycap">E</span><span>use</span><span class="keycap">Q</span><span>cycle</span></div>
-      <div class="hotbar" id="hotbar" aria-label="Quick select"></div>
-      <div class="bottom-actions"><button id="marketButton" class="market-button">🧺 <span>Market</span></button><button id="sleepButton" class="sleep-button">☾ <span>Sleep</span></button></div>
-    </section>
-    <footer><span>✿ &nbsp; A little life, well grown.</span><span id="saveLabel">Your progress saves as you wander.</span></footer>
+    </header>
+
+    <div class="scene-label"><strong>FERN'S FARM</strong><span id="timeLabel">8:00 AM</span></div>
+    <div class="toast" id="toast" role="status"></div>
+
+    <div class="touch-controls" aria-label="Touch controls">
+      <div class="joystick" id="joystick"><div class="joystick-ring"><div class="joystick-knob" id="joystickKnob"></div></div></div>
+      <div class="action-buttons">
+        <button id="placeButton" class="action-place"><span>PLACE</span><small id="placeItem">SEED</small></button>
+        <button id="touchUse" class="action-use"><span>USE</span><small id="useTool">HOE</small></button>
+      </div>
+    </div>
+
+    <div class="toolbelt" id="hotbar" aria-label="Tool belt"></div>
+
+    <nav class="corner-actions">
+      <button id="marketButton"><span>🧺</span><small>MARKET</small></button>
+      <button id="sleepButton"><span>☾</span><small>SLEEP</small></button>
+    </nav>
   </main>
+
+  <div id="rotateOverlay" class="rotate-overlay" role="dialog" aria-label="Rotate device">
+    <div class="phone-icon">↻</div>
+    <strong>TURN YOUR PHONE</strong>
+    <span>Meadowmere plays in landscape</span>
+  </div>
+
   <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true"><section class="modal" id="modalContent" role="dialog" aria-modal="true"></section></div>
   <script src="game.js"></script>
 </body>
